@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# TensorFlow models
+*.h5
+*.keras
+
+# Frontend
+node_modules/
+dist/
+
+# Environment
+.env

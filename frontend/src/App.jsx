@@ -20,6 +20,74 @@ const MODEL_LABELS = {
   ENSEMBLE: "Kết hợp CNN + SVM + RF",
 };
 
+const CARE_GUIDES = {
+  cat: [
+    {
+      icon: "🍗",
+      title: "Dinh dưỡng",
+      description:
+        "Cung cấp thức ăn phù hợp với độ tuổi, đầy đủ dinh dưỡng. Không cho mèo ăn thực phẩm độc hại như hành, tỏi và chocolate.",
+    },
+    {
+      icon: "💧",
+      title: "Nước uống",
+      description:
+        "Luôn chuẩn bị nước sạch, thay nước thường xuyên và khuyến khích mèo uống đủ nước.",
+    },
+    {
+      icon: "🧼",
+      title: "Vệ sinh",
+      description:
+        "Vệ sinh khay cát thường xuyên, giữ nơi ở sạch sẽ và chải lông phù hợp với bộ lông.",
+    },
+    {
+      icon: "🏃",
+      title: "Vận động",
+      description:
+        "Dành thời gian chơi cùng mèo, sử dụng đồ chơi để kích thích vận động và hạn chế tình trạng ít hoạt động.",
+    },
+    {
+      icon: "🏥",
+      title: "Theo dõi sức khỏe",
+      description:
+        "Theo dõi việc ăn uống, đi vệ sinh và hành vi. Đưa mèo đến bác sĩ thú y khi có biểu hiện bất thường.",
+    },
+  ],
+
+  dog: [
+    {
+      icon: "🍖",
+      title: "Dinh dưỡng",
+      description:
+        "Cung cấp thức ăn phù hợp với độ tuổi, kích thước và mức độ hoạt động. Tránh chocolate, nho và hành, tỏi.",
+    },
+    {
+      icon: "💧",
+      title: "Nước uống",
+      description:
+        "Đảm bảo chó luôn có nước sạch để uống, đặc biệt sau khi vận động.",
+    },
+    {
+      icon: "🛁",
+      title: "Vệ sinh",
+      description:
+        "Tắm và chải lông phù hợp, vệ sinh tai, răng và móng định kỳ.",
+    },
+    {
+      icon: "🏃",
+      title: "Vận động",
+      description:
+        "Cho chó đi dạo và vui chơi thường xuyên, điều chỉnh cường độ theo độ tuổi và thể trạng.",
+    },
+    {
+      icon: "🏥",
+      title: "Theo dõi sức khỏe",
+      description:
+        "Theo dõi cân nặng, khả năng ăn uống và hành vi. Thực hiện tiêm phòng, phòng ký sinh trùng và khám thú y định kỳ.",
+    },
+  ],
+};
+
 export default function App() {
   const [image, setImage] = useState(null);
   const [result, setResult] = useState(null);
@@ -91,6 +159,7 @@ export default function App() {
     closeCamera();
   }
 
+  // bắt đầu nhận diện ảnh
   async function recognizeImage() {
     if (!image) {
       setError("Vui lòng chụp ảnh hoặc tải ảnh lên trước.");
@@ -140,10 +209,7 @@ export default function App() {
           selectedModel === "ENSEMBLE"
             ? voteInfo
             : `${data.model} đã xử lý ảnh thành công.`,
-        advice:
-          prediction === "cat"
-            ? "Hãy cung cấp thức ăn phù hợp, nước sạch và môi trường an toàn cho mèo."
-            : "Hãy cung cấp thức ăn phù hợp, nước sạch và vận động thường xuyên cho chó.",
+        careGuide: CARE_GUIDES[prediction] || [],
       });
     } catch (err) {
       setError(err.message || "Không thể kết nối Flask Backend.");
@@ -343,9 +409,32 @@ export default function App() {
                 </div>
               )}
 
-              <div className="advice-box">
-                <strong>Gợi ý chăm sóc</strong>
-                <p>{result.advice}</p>
+              <div className="care-section">
+                <div className="care-heading">
+                  <span>💚</span>
+                  <div>
+                    <h3>Hướng dẫn chăm sóc</h3>
+                    <p>Một số lưu ý dành cho thú cưng của bạn</p>
+                  </div>
+                </div>
+
+                <div className="care-list">
+                  {result.careGuide.map((item, index) => (
+                    <div className="care-item" key={index}>
+                      <div className="care-icon">{item.icon}</div>
+
+                      <div className="care-info">
+                        <strong>{item.title}</strong>
+                        <p>{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="care-note">
+                  Lưu ý: Đây là thông tin chăm sóc cơ bản,
+                  không thay thế tư vấn của bác sĩ thú y.
+                </p>
               </div>
             </div>
           ) : (

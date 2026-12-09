@@ -462,6 +462,7 @@ def predict():
         }), 400
 
     try:
+        # Đọc và kiểm tra dữ liệu ảnh
         image_bytes = request.files["image"].read()
 
         if not image_bytes:

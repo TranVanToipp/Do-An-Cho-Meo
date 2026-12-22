@@ -1,0 +1,29 @@
+SO SÁNH KẾT QUẢ SVM VÀ RANDOM FOREST
+=============================================
+
+Số ảnh test: 800
+
+SVM Accuracy: 76.62%
+Random Forest Accuracy: 71.62%
+
+
+========== SVM REPORT ==========
+              precision    recall  f1-score   support
+
+         cat       0.76      0.78      0.77       400
+         dog       0.77      0.76      0.76       400
+
+    accuracy                           0.77       800
+   macro avg       0.77      0.77      0.77       800
+weighted avg       0.77      0.77      0.77       800
+
+
+========== RANDOM FOREST REPORT ==========
+              precision    recall  f1-score   support
+
+         cat       0.70      0.77      0.73       400
+         dog       0.74      0.67      0.70       400
+
+    accuracy                           0.72       800
+   macro avg       0.72      0.72      0.72       800
+weighted avg       0.72      0.72      0.72       800

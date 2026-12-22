@@ -1,0 +1,11 @@
+Model: SVM
+Accuracy: 76.62%
+
+              precision    recall  f1-score   support
+
+         cat       0.76      0.78      0.77       400
+         dog       0.77      0.76      0.76       400
+
+    accuracy                           0.77       800
+   macro avg       0.77      0.77      0.77       800
+weighted avg       0.77      0.77      0.77       800

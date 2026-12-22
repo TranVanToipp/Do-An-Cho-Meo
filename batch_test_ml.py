@@ -6,6 +6,7 @@
 import numpy as np
 import cv2
 import joblib
+import matplotlib.pyplot as plt
 
 from skimage.feature import hog
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
@@ -94,6 +95,7 @@ print("\nĐang trích xuất HOG cho tập test...")
 X_test, y_true = extract_hog(test_data)
 
 
+
 # ==========================
 # 5. ĐÁNH GIÁ SVM
 # ==========================
@@ -120,13 +122,55 @@ print(classification_report(
     zero_division=0
 ))
 
-print("Confusion Matrix:")
-
-print(confusion_matrix(
+# Tính ma trận nhầm lẫn
+cm_svm = confusion_matrix(
     y_true,
     svm_pred,
     labels=np.arange(len(class_names))
-))
+)
+
+print("Confusion Matrix:")
+print(cm_svm)
+
+# Vẽ ma trận nhầm lẫn SVM
+plt.figure(figsize=(7, 6))
+
+plt.imshow(cm_svm, interpolation="nearest", cmap="Blues")
+plt.title("Confusion Matrix - SVM (Test)")
+plt.colorbar()
+
+tick_marks = np.arange(len(class_names))
+
+plt.xticks(tick_marks, class_names)
+plt.yticks(tick_marks, class_names)
+
+# Hiển thị số lượng dự đoán trong từng ô
+for i in range(cm_svm.shape[0]):
+    for j in range(cm_svm.shape[1]):
+        plt.text(
+            j, i,
+            str(cm_svm[i, j]),
+            ha="center",
+            va="center",
+            color="white" if cm_svm[i, j] > cm_svm.max() / 2 else "black",
+            fontsize=12
+        )
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.tight_layout()
+
+# Lưu hình ảnh
+plt.savefig(
+    "confusion_matrix_svm.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("Đã lưu hình: confusion_matrix_svm.png")
+
 
 
 # ==========================
@@ -135,8 +179,10 @@ print(confusion_matrix(
 
 print("\n========== RANDOM FOREST ==========")
 
+# Dự đoán bằng mô hình Random Forest
 rf_pred = rf_model.predict(X_test)
 
+# Tính Accuracy
 rf_acc = accuracy_score(
     y_true,
     rf_pred
@@ -145,6 +191,7 @@ rf_acc = accuracy_score(
 print("Accuracy:",
       round(rf_acc * 100, 2), "%")
 
+# Classification Report
 print("\nClassification Report:")
 
 print(classification_report(
@@ -155,13 +202,54 @@ print(classification_report(
     zero_division=0
 ))
 
-print("Confusion Matrix:")
-
-print(confusion_matrix(
+# Tính ma trận nhầm lẫn
+cm_rf = confusion_matrix(
     y_true,
     rf_pred,
     labels=np.arange(len(class_names))
-))
+)
+
+print("Confusion Matrix:")
+print(cm_rf)
+
+# Vẽ ma trận nhầm lẫn Random Forest
+plt.figure(figsize=(7, 6))
+
+plt.imshow(cm_rf, interpolation="nearest", cmap="Blues")
+plt.title("Confusion Matrix - Random Forest (Test)")
+plt.colorbar()
+
+tick_marks = np.arange(len(class_names))
+
+plt.xticks(tick_marks, class_names)
+plt.yticks(tick_marks, class_names)
+
+# Hiển thị số lượng dự đoán trong từng ô
+for i in range(cm_rf.shape[0]):
+    for j in range(cm_rf.shape[1]):
+        plt.text(
+            j, i,
+            str(cm_rf[i, j]),
+            ha="center",
+            va="center",
+            color="white" if cm_rf[i, j] > cm_rf.max() / 2 else "black",
+            fontsize=12
+        )
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.tight_layout()
+
+# Lưu hình ảnh
+plt.savefig(
+    "confusion_matrix_rf.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("Đã lưu hình: confusion_matrix_rf.png")
 
 
 # ==========================
